@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Ventas </title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <nav class="sidebar" role="navigation" aria-label="Navegación principal" id="sidebar">
+      <div class="brand">
+        <button id="btn-toggle" class="toggle" aria-label="Alternar menú" aria-expanded="false">☰</button>
+        <a href="#" class="logo" aria-label="Inicio dashboard">Ventas Oficina</a>
+      </div>
+      <ul class="menu">
+        <li role="none"><a href="#" class="active">Dashboard</a></li>
+        <li role="none"><a href="#">Ventas</a></li>
+        <li role="none"><a href="#">Clientes</a></li>
+        <li role="none"><a href="#">Productos</a></li>
+        <li role="none"><a href="#">Reportes</a></li>
+        <li role="none"><a href="#">Configuración</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <small>Usuario: <strong>admin</strong></small>
+      </div>
+    </nav>
+
+    <div class="layout">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <h1 class="page-title">Resumen de Ventas</h1>
+          <p class="muted">Últimos 30 días</p>
+        </div>
+        <div class="topbar-right">
+          <label class="search">
+            <input type="search" placeholder="Buscar..." aria-label="Buscar en dashboard" />
+          </label>
+          <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+          <button class="icon-btn" aria-label="Perfil">👤</button>
+        </div>
+      </header>
+
+      <main class="main" role="main" id="main">
+        <section class="cards" aria-labelledby="kpis-heading">
+          <h2 id="kpis-heading" class="sr-only">Indicadores clave</h2>
+
+          <article class="card card-sales" tabindex="0" role="article" aria-label="Ventas totales">
+            <div class="card-content">
+              <p class="card-title">Ventas</p>
+              <p class="card-value"> $2400000</p>
+              <p class="card-meta">+12% vs último mes</p>
+            </div>
+          </article>
+
+          <article class="card card-orders" tabindex="0" role="article" aria-label="Órdenes">
+            <div class="card-content">
+              <p class="card-title">Órdenes</p>
+              <p class="card-value">1,234</p>
+              <p class="card-meta">Pendientes: 12</p>
+            </div>
+          </article>
+
+          <article class="card card-customers" tabindex="0" role="article" aria-label="Clientes">
+            <div class="card-content">
+              <p class="card-title">Clientes</p>
+              <p class="card-value">3,421</p>
+              <p class="card-meta">Nuevos: 212</p>
+            </div>
+          </article>
+
+          <article class="card card-revenue" tabindex="0" role="article" aria-label="Ingresos">
+            <div class="card-content">
+              <p class="card-title">Ingresos</p>
+              <p class="card-value">$700000</p>
+              <p class="card-meta">Margen: 18%</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="data-area" aria-labelledby="data-heading">
+          <h2 id="data-heading" class="sr-only">Datos y gráficos</h2>
+
+          <div class="panel">
+            <div class="panel-left">
+              <h3 class="panel-title">Ventas por día (última semana)</h3>
+              <svg class="chart" viewBox="0 0 600 160" role="img" aria-label="Gráfico de barras de ventas por día">
+                <title>Resumen de Ventas Diarias</title>
+                <desc>Gráfico de barras que muestra la tendencia de ventas: Lunes valor 80, Martes 120, Miércoles 100, Jueves 140, Viernes 130, Sábado 110 y Domingo 90.</desc>
+                <g class="bars">
+                  <rect x="20"  y="80" width="60" height="80"   class="bar" data-value="80"></rect>
+                  <rect x="100" y="40" width="60" height="120"  class="bar" data-value="120"></rect>
+                  <rect x="180" y="60" width="60" height="100"  class="bar" data-value="100"></rect>
+                  <rect x="260" y="20" width="60" height="140"  class="bar" data-value="140"></rect>
+                  <rect x="340" y="30" width="60" height="130"  class="bar" data-value="130"></rect>
+                  <rect x="420" y="50" width="60" height="110"  class="bar" data-value="110"></rect>
+                  <rect x="500" y="70" width="60" height="90"   class="bar" data-value="90"></rect>
+                </g>
+                <g class="labels" font-size="10" fill="#333">
+                  <text x="50"  y="155">Lun</text>
+                  <text x="130" y="155">Mar</text>
+                  <text x="210" y="155">Mié</text>
+                  <text x="290" y="155">Jue</text>
+                  <text x="370" y="155">Vie</text>
+                  <text x="450" y="155">Sáb</text>
+                  <text x="530" y="155">Dom</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="panel-right">
+              <h3 class="panel-title">Transacciones recientes</h3>
+              <div class="table-wrapper" role="region" aria-label="Tabla de transacciones recientes">
+                <table class="data-table">
+                  <caption>Últimas 8 transacciones</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Cliente</th>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Total</th>
+                      <th scope="col">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#01</td><td>María P.</td><td>2025-12-01</td><td>$120.000</td><td><span class="status status-success">Completado</span></td>
+                    </tr>
+                    <tr>
+                      <td>#02</td><td>J. Torres</td><td>2025-12-01</td><td>$230.500</td><td><span class="status status-pending">Pendiente</span></td>
+                    </tr>
+                    <tr>
+                      <td>#03</td><td>Lucía R.</td><td>2025-12-02</td><td>$75.000</td><td><span class="status status-success">Completado</span></td>
+                    </tr>
+                    <tr>
+                      <td>#04</td><td>Empresa X</td><td>2025-12-02</td><td>$1,200.000</td><td><span class="status status-cancel">Cancelado</span></td>
+                    </tr>
+                    <tr>
+                      <td>#05</td><td>Carlos M.</td><td>2025-12-03</td><td>$340.000</td><td><span class="status status-success">Completado</span></td>
+                    </tr>
+                    <tr>
+                      <td>#06</td><td>Ana G.</td><td>2025-12-03</td><td>$49.900</td><td><span class="status status-pending">Pendiente</span></td>
+                    </tr>
+                    <tr>
+                      <td>#07</td><td>Roberto S.</td><td>2025-12-04</td><td>$89.300</td><td><span class="status status-success">Completado</span></td>
+                    </tr>
+                    <tr>
+                      <td>#08</td><td>Clínica Y</td><td>2025-12-04</td><td>$560.000</td><td><span class="status status-success">Completado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" role="contentinfo">
+        <p>© <span id="year"></span> Ventas • Dashboard de gestión • Accesibilidad y pruebas incluidas</p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-toggle');
+      const sidebar = document.getElementById('sidebar');
+      const app = document.getElementById('app');
+
+      function toggleSidebar (force) {
+        const collapsed = sidebar.classList.toggle('collapsed', force);
+        // NOTA DE MEJORA: Se asegura el estado inicial aria-expanded="false"
+        btn.setAttribute('aria-expanded', !collapsed); 
+        // para facilitar estilos condicionados
+        app.classList.toggle('sidebar-collapsed', collapsed);
+      }
+
+      // El sidebar debe iniciar colapsado si la pantalla es pequeña (criterio responsive)
+      if (window.innerWidth < 768) {
+        toggleSidebar(true);
+      } else {
+        // Aseguramos que el estado inicial de aria-expanded sea correcto
+        btn.setAttribute('aria-expanded', 'true');
+      }
+
+      btn.addEventListener('click', () => toggleSidebar());
+      // tecla 'm' para toggle (accesible via teclado también)
+      document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'm') { 
+            e.preventDefault(); // Evita que la tecla 'm' haga otra acción en el navegador
+            toggleSidebar(); 
+        }
+      });
+      // ajustar aria en resize (ejemplo)
+      window.addEventListener('resize', () => {
+        if (window.innerWidth < 768) toggleSidebar(true);
+        else toggleSidebar(false);
+      });
+      // año dinámico footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // mejoras: tooltip simple en barras (hover/focus)
+      const bars = document.querySelectorAll('.chart .bar');
+      bars.forEach(bar => {
+        // Añadimos tabindex para hacerlo accesible con teclado
+        bar.setAttribute('tabindex', '0'); 
+        
+        // Función para mostrar tooltip (ejemplo simple en la consola por ahora)
+        const showValue = () => {
+            const value = bar.getAttribute('data-value');
+            // En un proyecto real, aquí se mostraría un tooltip visualmente
+            console.log(`Valor de la barra: ${value}`); 
+            bar.setAttribute('fill', 'var(--accent)');
+        };
+        const hideValue = () => {
+            bar.removeAttribute('fill');
+        };
+
+        bar.addEventListener('mouseenter', showValue);
+        bar.addEventListener('focus', showValue); // Soporte para teclado
+        bar.addEventListener('mouseleave', hideValue);
+        bar.addEventListener('blur', hideValue); // Soporte para teclado
+      });
+    })();
+  </script>
+</body>
+</html>
